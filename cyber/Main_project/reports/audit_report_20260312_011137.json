@@ -1,0 +1,33 @@
+{
+  "iso_control": "8.22",
+  "control_name": "Segregation of Networks",
+  "timestamp": "2026-03-12T01:11:37.479731+00:00",
+  "config_hash": "",
+  "overall_compliance": "COMPLIANT",
+  "verdicts": [
+    {
+      "rule_id": "8.22-01",
+      "description": "AS1 must not route to Bad_EBGP.",
+      "source_zone": "AS1",
+      "destination_zone": "Bad_EBGP",
+      "target_port": "ANY",
+      "expected_result": "UNSAT",
+      "actual_result": "UNSAT",
+      "compliance": "COMPLIANT",
+      "attack_path": null,
+      "explanation": "PASS: Result 'UNSAT' matches expected 'UNSAT'. Control 8.22 requirement satisfied."
+    },
+    {
+      "rule_id": "8.22-02",
+      "description": "AS1 is allowed to route to AS2.",
+      "source_zone": "AS1",
+      "destination_zone": "AS2",
+      "target_port": "ANY",
+      "expected_result": "SAT",
+      "actual_result": "SAT",
+      "compliance": "COMPLIANT",
+      "attack_path": null,
+      "explanation": "PASS: Result 'SAT' matches expected 'SAT'. Control 8.22 requirement satisfied."
+    }
+  ]
+}

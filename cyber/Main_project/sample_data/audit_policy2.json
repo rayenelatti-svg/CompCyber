@@ -1,0 +1,1 @@
+{"audit_policies": [{"rule_id": "8.22-01", "source_zone": "AS1", "destination_zone": "Bad_EBGP", "target_port": "ANY", "expected_result": "UNSAT", "description": "AS1 must not route to Bad_EBGP."}, {"rule_id": "8.22-02", "source_zone": "AS1", "destination_zone": "AS2", "target_port": "ANY", "expected_result": "SAT", "description": "AS1 is allowed to route to AS2."}]}

@@ -1,0 +1,52 @@
+{
+  "audit_policies": [
+    {
+      "rule_id": "8.22-01",
+      "source_zone": "Guest",
+      "destination_zone": "Prod",
+      "target_port": "ANY",
+      "expected_result": "UNSAT",
+      "description": "Guest network must be strictly isolated from Production."
+    },
+    {
+      "rule_id": "8.22-02",
+      "source_zone": "Mgmt",
+      "destination_zone": "Prod",
+      "target_port": 22,
+      "expected_result": "SAT",
+      "description": "Management is explicitly allowed to SSH to Production."
+    },
+    {
+      "rule_id": "8.22-03",
+      "source_zone": "Guest",
+      "destination_zone": "Mgmt",
+      "target_port": "ANY",
+      "expected_result": "UNSAT",
+      "description": "Guest network must be isolated from Management."
+    },
+    {
+      "rule_id": "8.22-04",
+      "source_zone": "Prod",
+      "destination_zone": "Guest",
+      "target_port": "ANY",
+      "expected_result": "UNSAT",
+      "description": "Production must not have reverse path to Guest (directionality check)."
+    },
+    {
+      "rule_id": "8.22-05",
+      "source_zone": "DMZ",
+      "destination_zone": "Prod",
+      "target_port": 443,
+      "expected_result": "SAT",
+      "description": "DMZ is allowed HTTPS access to Production API servers."
+    },
+    {
+      "rule_id": "8.22-06",
+      "source_zone": "DMZ",
+      "destination_zone": "Mgmt",
+      "target_port": "ANY",
+      "expected_result": "UNSAT",
+      "description": "DMZ must be isolated from Management network."
+    }
+  ]
+}

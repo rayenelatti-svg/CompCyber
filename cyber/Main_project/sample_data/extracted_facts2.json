@@ -1,0 +1,1 @@
+{"nodes": ["AS1", "AS2", "AS3", "Xanadu", "Bad_EBGP"], "routes": [{"src": "AS1", "dst": "AS2"}, {"src": "AS1", "dst": "AS3"}, {"src": "AS1", "dst": "Xanadu"}, {"src": "AS1", "dst": "Bad_EBGP"}], "acls": [{"src": "AS1", "dst": "AS2", "port": "ANY", "action": "allow"}, {"src": "AS1", "dst": "AS3", "port": "ANY", "action": "allow"}]}

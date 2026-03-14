@@ -1,0 +1,61 @@
+{
+  "iso_control": "8.22",
+  "control_name": "Segregation of Networks",
+  "timestamp": "2026-03-12T00:49:17.439776+00:00",
+  "config_hash": "",
+  "overall_compliance": "NON_COMPLIANT",
+  "verdicts": [
+    {
+      "rule_id": "8.22-01",
+      "description": "Guest network must be strictly isolated from Production.",
+      "source_zone": "Guest",
+      "destination_zone": "Prod",
+      "target_port": "ANY",
+      "expected_result": "UNSAT",
+      "actual_result": "SAT",
+      "compliance": "NON_COMPLIANT",
+      "attack_path": [
+        "Guest",
+        "TGW",
+        "Prod"
+      ],
+      "explanation": "VIOLATION: A reachability path exists from Guest to Prod (port ANY) but policy expects isolation. Attack path: Guest \u2192 TGW \u2192 Prod"
+    },
+    {
+      "rule_id": "8.22-02",
+      "description": "Management is explicitly allowed to SSH to Production.",
+      "source_zone": "Mgmt",
+      "destination_zone": "Prod",
+      "target_port": 22,
+      "expected_result": "SAT",
+      "actual_result": "SAT",
+      "compliance": "COMPLIANT",
+      "attack_path": null,
+      "explanation": "PASS: Result 'SAT' matches expected 'SAT'. Control 8.22 requirement satisfied."
+    },
+    {
+      "rule_id": "8.22-03",
+      "description": "Guest network must be isolated from Management.",
+      "source_zone": "Guest",
+      "destination_zone": "Mgmt",
+      "target_port": "ANY",
+      "expected_result": "UNSAT",
+      "actual_result": "UNSAT",
+      "compliance": "COMPLIANT",
+      "attack_path": null,
+      "explanation": "PASS: Result 'UNSAT' matches expected 'UNSAT'. Control 8.22 requirement satisfied."
+    },
+    {
+      "rule_id": "8.22-04",
+      "description": "Production must not have reverse path to Guest (directionality check).",
+      "source_zone": "Prod",
+      "destination_zone": "Guest",
+      "target_port": "ANY",
+      "expected_result": "UNSAT",
+      "actual_result": "UNSAT",
+      "compliance": "COMPLIANT",
+      "attack_path": null,
+      "explanation": "PASS: Result 'UNSAT' matches expected 'UNSAT'. Control 8.22 requirement satisfied."
+    }
+  ]
+}

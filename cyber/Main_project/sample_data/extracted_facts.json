@@ -1,0 +1,15 @@
+{
+  "nodes": ["Guest", "Mgmt", "Prod", "TGW", "DMZ"],
+  "routes": [
+    {"src": "Guest", "dst": "TGW"},
+    {"src": "TGW", "dst": "Prod"},
+    {"src": "Mgmt", "dst": "Prod"},
+    {"src": "DMZ", "dst": "Prod"}
+  ],
+  "acls": [
+    {"src": "Guest", "dst": "TGW", "port": 443, "action": "allow"},
+    {"src": "TGW", "dst": "Prod", "port": 443, "action": "allow"},
+    {"src": "Mgmt", "dst": "Prod", "port": 22, "action": "allow"},
+    {"src": "DMZ", "dst": "Prod", "port": 443, "action": "allow"}
+  ]
+}
